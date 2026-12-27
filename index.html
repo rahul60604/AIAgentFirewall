@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXUS AI Agent Firewall</title><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<aside><div class="logo"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4 92 20v34c0 28-20 44-42 52C28 98 8 82 8 54V20Z" fill="#0b1c5c" stroke="#38bdf8" stroke-width="4"/><rect x="34" y="50" width="32" height="26" rx="4" fill="#38bdf8"/><path d="M40 50V40a10 10 0 0 1 20 0v10" fill="none" stroke="#38bdf8" stroke-width="5"/></svg><b>NEXUS</b><small>AI Agent Firewall</small></div>
+<nav><a href="#top">⌂ Dashboard</a><a href="#scanner">◎ Live Scan</a><a href="#approvals">✓ Approvals <span id="navPending" class="badge">0</span></a><a href="#activity">≡ Activity Logs</a><a href="#tools">⚙ Tool Permissions</a></nav></aside>
+<main id="top">
+<div id="banner" class="banner" role="alert" hidden></div>
+<header class="hero"><div><p id="health" class="health y" role="status">● Connecting…</p><h1>AI Agent <span>Firewall</span></h1><p>Detect threats, prevent misuse and keep a human in control.</p><p class="muted">All tools are simulated. No real email is sent.</p></div><div class="emblem"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4 92 20v34c0 28-20 44-42 52C28 98 8 82 8 54V20Z" fill="#0b1c5c" stroke="#38bdf8" stroke-width="4"/><rect x="34" y="50" width="32" height="26" rx="4" fill="#38bdf8"/><path d="M40 50V40a10 10 0 0 1 20 0v10" fill="none" stroke="#38bdf8" stroke-width="5"/></svg></div></header>
+<div class="stats">
+<div class="card stat blue"><i>◎</i><div>Scans and tasks<b id="sScans">–</b><small id="sScansSub">stored total</small></div></div>
+<div class="card stat red"><i>☣</i><div>Blocked<b id="sBlocked">–</b><small>stored total</small></div></div>
+<div class="card stat yellow"><i>◷</i><div>Pending approvals<b id="sPending">–</b><small id="sDecided">–</small></div></div>
+<div class="card stat green"><i>✓</i><div>Actions executed<b id="sExecuted">–</b><small>simulated</small></div></div>
+</div>
+<div class="grid">
+<section class="card" id="scanner"><h2>⚡ Live Scan</h2>
+<div class="tabs" role="group" aria-label="Scan mode"><button type="button" id="modeTask" aria-pressed="true">Run agent task</button><button type="button" id="modeScan" aria-pressed="false">Scan text only</button></div>
+<div class="controls"><label id="demoWrap">Demo task <select id="demo"><option value="">Choose an example…</option></select></label><label id="userWrap">Acting as <select id="user"></select></label></div>
+<textarea id="input" aria-label="Task or text to check"></textarea>
+<div class="controls"><small id="count" class="muted"></small><button type="button" id="run" class="primary">Run task →</button></div></section>
+<section class="card" aria-live="polite"><h2>Security Analysis</h2><div class="analysis"><div id="ring" class="ring muted">—</div><div><strong id="decision">Waiting</strong><p id="summary" class="muted">Run a scan to see the result.</p></div></div><div id="details"></div></section>
+<section class="card purple wide" id="approvals"><h2>Approval Queue <span id="queueCount" class="badge">0</span></h2><div id="queue"><p class="muted">Loading…</p></div></section>
+<section class="card wide" id="activity"><div class="head"><h2>◷ Activity Logs</h2><select id="filter" aria-label="Filter logs"><option value="">All decisions</option><option>ALLOW</option><option>APPROVAL</option><option>BLOCK</option></select></div>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Event</th><th>Tool</th><th>Decision</th><th>Risk</th><th>Reason</th></tr></thead><tbody id="logs"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody></table></div></section>
+<section class="card" id="tools"><h2>⚙ Tool Permissions</h2><p class="muted">Set on the server. Read-only here.</p><div id="toolList"></div></section>
+<section class="card"><h2>✉ Simulated Outbox</h2><p class="muted">Approved emails appear here. Cleared when the server restarts.</p><div id="outbox"></div></section>
+</div></main><script src="script.js"></script></body></html>
