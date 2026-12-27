@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nexus-ai-agent-firewall
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: NEXUS_DB_PATH
+        value: /tmp/nexus.db
+      - key: NEXUS_ALLOWED_HOSTS
+        value: "*.onrender.com,localhost,127.0.0.1,testserver"
+      - key: NEXUS_CORS_ORIGINS
+        value: https://nexus-ai-agent-firewall.onrender.com
+      - key: NEXUS_APPROVAL_SECRET
+        generateValue: true
